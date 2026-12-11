@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Mental Health Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <main class="card">
+    <header>
+      <div class="logo">🧠</div>
+      <h1>Student <span>Mental Health</span> Predictor</h1>
+      <p class="sub">Tell us about a student's social media habits and lifestyle, and our model will estimate their mental health score.</p>
+    </header>
+
+    <form id="form" novalidate>
+      <section>
+        <h2><i>👤</i> About the student</h2>
+        <div class="grid">
+          <label>Age
+            <input type="number" name="Age" min="10" max="100" step="1" placeholder="e.g. 21" required>
+          </label>
+          <label>Gender
+            <select name="Gender" required>
+              <option value="">Select…</option>
+              <option>Male</option><option>Female</option>
+            </select>
+          </label>
+          <label>Country
+            <select name="Country" id="country" required><option value="">Select…</option></select>
+          </label>
+          <label>Academic Level
+            <select name="Academic_Level" required>
+              <option value="">Select…</option>
+              <option>High School</option><option>Under graduate</option><option>Graduate</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2><i>📱</i> Social media usage</h2>
+        <div class="grid">
+          <label>Most Used Platform
+            <select name="Most_Used_Platform" required>
+              <option value="">Select…</option>
+              <option>Instagram</option><option>Facebook</option><option>Linkedin</option>
+              <option>Snapchat</option><option>Youtube</option><option>Twitter</option>
+            </select>
+          </label>
+          <label>Purpose of Use
+            <select name="Purpose_Of_Use" required>
+              <option value="">Select…</option>
+              <option>Networking</option><option>Education</option><option>News</option><option>Entertainment</option>
+            </select>
+          </label>
+          <label>Avg Daily Usage <small>hours</small>
+            <input type="number" name="Avg_Daily_Usage_Hours" min="0" max="24" step="0.1" placeholder="0 – 24" required>
+          </label>
+          <label>Daily Phone Unlocks
+            <input type="number" name="Daily_Unlocks" min="0" step="1" placeholder="e.g. 50" required>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2><i>🌿</i> Lifestyle &amp; wellbeing</h2>
+        <div class="grid">
+          <label>Study Hours <small>per day</small>
+            <input type="number" name="Study_Hours" min="0" max="24" step="0.1" placeholder="0 – 24" required>
+          </label>
+          <label>Physical Activity <small>hours</small>
+            <input type="number" name="Physical_Activity_Hours" min="0" max="24" step="0.1" placeholder="0 – 24" required>
+          </label>
+          <label>Sleep <small>hours / night</small>
+            <input type="number" name="Sleep_Hours_Per_Night" min="0" max="24" step="0.1" placeholder="0 – 24" required>
+          </label>
+          <label>Stress Level
+            <select name="Stress_Level" required>
+              <option value="">Select…</option>
+              <option value="Low">Low</option><option value="Medium">Medium</option>
+              <option value="High">High</option><option value="VeryHigh">Very High</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <button type="submit" id="btn"><span id="btnText">Predict Score</span></button>
+    </form>
+
+    <div id="result" class="result hidden" role="status"></div>
+  </main>
+
+  <script src="countries.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
