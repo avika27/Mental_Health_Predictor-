@@ -1,7 +1,5 @@
-fastapi
-uvicorn
-pydantic
-joblib
-pandas
-sckit-learn
 streamlit
+pandas
+numpy
+joblib
+scikit-learn==1.9.1
